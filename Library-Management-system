@@ -1,0 +1,88 @@
+erDiagram
+    Library ||--|| Address:oto
+    Library ||--o{ Books:otm
+    Books }|--|{ IssueRecord:mtm
+    Person  }|--|{ Person_role:mtm
+    Person_role  }|--|{ Role:mtm
+    Subscription_Types_As_Per_Library   }|--|{ Library:mtm
+    Substriptios_Model   }|--|{ Subscription_Types_As_Per_Library :mtm
+    Subscription_Types_As_Per_Library }|--|{ Person:mtm
+    Library {
+        LibraryId Int PK
+        Name String
+        Adress Int FK
+    }
+
+    Address {
+        AddressId Int PK
+        Address1 String 
+        Address2 String
+        City  String
+        Langitude INT
+        Longitude INT
+        Email string
+        PhoneNo INT
+    }
+
+    Books {
+        BookId Int PK
+        Name String
+        Author String
+        LibraryId Int FK
+        PublishDate String
+        Rating INT
+    }
+
+    IssueRecord {
+        RecordId INT
+        BookId INT FK
+        IssuedBy String
+        BorrowedBy String 
+        IssuedDate datetime
+        RetunrDate datetime 
+    }
+
+    Person {
+        Name String
+        PerssonId Int PK
+        Address AddressId FK
+    }
+
+    Role {
+        RoleId Int 
+        Type String
+    }
+
+    Person_role {
+        PersonId Int
+        RoleId Int
+    }
+
+     Substriptios_Model  {
+       SubID Int 
+       LibId Int
+     }
+
+     Subscription_Types_As_Per_Library {
+         SubId Int FK 
+         Pid Int FK
+         LibId Int FK
+     }
+
+
+
+
+
+
+    
+
+
+
+
+
+
+    
+
+
+
+
